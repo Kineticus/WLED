@@ -1,5 +1,15 @@
 To upload the compiled bin file using ESP Tool:
 
+Get Ports:
+
+[System.IO.Ports.SerialPort]::getportnames()  
+
+pio run --target buildfs
+cd .pio\build\nodemcuv2
+esptool --chip ESP8266 merge-bin -o merged-flash.bin --flash-mode dio --flash-size 4MB 0x0000 firmware.bin 0x300000 littlefs.bin
+[System.IO.Ports.SerialPort]::getportnames()
+esptool --port com6 write_flash 0x0 ".\merged-flash.bin"
+
 C:\Users\%USERNAME%\Documents\esptool-master\esptool.py --port COM6 write_flash 0x0000 "C:\Users\%USERNAME%\Documents\WLED-master\.pio\build\esp8266_2m\firmware.bin"
 
 If you get "serial.serialutil.SerialException: Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)"
