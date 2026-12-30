@@ -1,13 +1,25 @@
 To upload the compiled bin file using ESP Tool:
 
-Get Ports:
+Have Python installed, run PowerShell:
+
+pip install esptool
+
+From VS Code:
+
+Pio Alien Icon on Left > Quick Access> Miscellaneous > PaltformIO Core CLI
+pio run
+pio run --target buildfs
+
+Navigate to the project folder, then:
+
+cd .pio\build\nodemcuv2
+
+esptool --chip ESP8266 merge-bin -o merged-flash.bin --flash-mode dio --flash-size 4MB 0x0000 firmware.bin 0x300000 littlefs.bin
+
+Get ports:
 
 [System.IO.Ports.SerialPort]::getportnames()  
 
-pio run --target buildfs
-cd .pio\build\nodemcuv2
-esptool --chip ESP8266 merge-bin -o merged-flash.bin --flash-mode dio --flash-size 4MB 0x0000 firmware.bin 0x300000 littlefs.bin
-[System.IO.Ports.SerialPort]::getportnames()
 esptool --port com6 write_flash 0x0 ".\merged-flash.bin"
 
 C:\Users\%USERNAME%\Documents\esptool-master\esptool.py --port COM6 write_flash 0x0000 "C:\Users\%USERNAME%\Documents\WLED-master\.pio\build\esp8266_2m\firmware.bin"
